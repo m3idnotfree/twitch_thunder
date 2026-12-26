@@ -127,9 +127,6 @@ scopes!(
     // IRC Chat Scopes
     ChatEdit => "chat:edit",
     ChatRead => "chat:read",
-
-    #[deprecated]
-    WhispersRead => "whispers:read",
 );
 
 impl Display for Scope {
