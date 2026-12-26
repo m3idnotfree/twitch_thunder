@@ -13,7 +13,7 @@ keywords = ["twitch"]
 all-features = true
 
 [dependencies]
-serde = { version = "1.0.229", optional = true }
+serde = { version = "1.0.230", optional = true }
 
 [features]
 serde = ["dep:serde"]
