@@ -138,9 +138,9 @@ impl Display for Scope {
     }
 }
 
-impl From<Scope> for String {
-    fn from(value: Scope) -> Self {
-        value.as_str().to_string()
+impl AsRef<str> for Scope {
+    fn as_ref(&self) -> &str {
+        self.as_str()
     }
 }
 
@@ -160,12 +160,6 @@ impl Display for ParseScopeError {
 }
 
 impl StdError for ParseScopeError {}
-
-impl AsRef<str> for Scope {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
-}
 
 #[cfg(feature = "serde")]
 impl serde::Serialize for Scope {
