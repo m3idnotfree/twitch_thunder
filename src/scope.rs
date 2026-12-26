@@ -17,6 +17,7 @@ macro_rules! scopes {
             )*
         }
 
+        #[allow(deprecated)]
         impl Scope {
             pub const ALL: &[Scope] = &[$(Self::$scope),*];
 
@@ -27,6 +28,7 @@ macro_rules! scopes {
             }
         }
 
+        #[allow(deprecated)]
         impl std::str::FromStr for Scope {
             type Err = ParseScopeError;
 
@@ -41,86 +43,92 @@ macro_rules! scopes {
 }
 
 scopes!(
+    // Twitch API and EventSub scopes
     AnalyticsReadExtensions => "analytics:read:extensions",
     AnalyticsReadGames => "analytics:read:games",
     BitsRead => "bits:read",
     ChannelBot => "channel:bot",
-    ChannelManageAds => "channel:manage:ads",
-    ChannelReadAds => "channel:read:ads",
-    ChannelManageBroadcast => "channel:manage:broadcast",
-    ChannelReadCharity => "channel:read:charity",
     ChannelEditCommercial => "channel:edit:commercial",
-    ChannelReadEditors => "channel:read:editors",
+    ChannelManageAds => "channel:manage:ads",
+    ChannelManageBroadcast => "channel:manage:broadcast",
+    ChannelManageClips => "channel:manage:clips",
     ChannelManageExtensions => "channel:manage:extensions",
-    ChannelReadGoals => "channel:read:goals",
-    ChannelReadGuestStar => "channel:read:guest_star",
     ChannelManageGuestStar => "channel:manage:guest_star",
-    ChannelReadHypeTrain => "channel:read:hype_train",
     ChannelManageModerators => "channel:manage:moderators",
-    ChannelModerate => "channel:moderate",
-    ChannelReadPolls => "channel:read:polls",
     ChannelManagePolls => "channel:manage:polls",
-    ChannelReadPredictions => "channel:read:predictions",
+    ChannelManagePowerUps => "channel:manage:power_ups",
     ChannelManagePredictions => "channel:manage:predictions",
     ChannelManageRaids => "channel:manage:raids",
-    ChannelReadRedemptions => "channel:read:redemptions",
     ChannelManageRedemptions => "channel:manage:redemptions",
     ChannelManageSchedule => "channel:manage:schedule",
+    ChannelManageVideos => "channel:manage:videos",
+    ChannelManageVips => "channel:manage:vips",
+    ChannelModerate => "channel:moderate",
+    ChannelReadAds => "channel:read:ads",
+    ChannelReadCharity => "channel:read:charity",
+    ChannelReadEditors => "channel:read:editors",
+    ChannelReadGoals => "channel:read:goals",
+    ChannelReadGuestStar => "channel:read:guest_star",
+    ChannelReadHypeTrain => "channel:read:hype_train",
+    ChannelReadPolls => "channel:read:polls",
+    ChannelReadPredictions => "channel:read:predictions",
+    ChannelReadRedemptions => "channel:read:redemptions",
     ChannelReadStreamKey => "channel:read:stream_key",
     ChannelReadSubscriptions => "channel:read:subscriptions",
-    ChannelManageVideos => "channel:manage:videos",
     ChannelReadVips => "channel:read:vips",
-    ChannelManageVips => "channel:manage:vips",
     ClipsEdit => "clips:edit",
-    ChannelManageClips => "channel:manage:clips",
     EditorManageClips => "editor:manage:clips",
     ModerationRead => "moderation:read",
     ModeratorManageAnnouncements => "moderator:manage:announcements",
     ModeratorManageAutomod => "moderator:manage:automod",
-    ModeratorReadAutomodSettings => "moderator:read:automod_settings",
     ModeratorManageAutomodSettings => "moderator:manage:automod_settings",
-    ModeratorReadBannedUsers => "moderator:read:banned_users",
     ModeratorManageBannedUsers => "moderator:manage:banned_users",
-    ModeratorReadBlockedTerms => "moderator:read:blocked_terms",
-    ModeratorReadChatMessages => "moderator:read:chat_messages",
     ModeratorManageBlockedTerms => "moderator:manage:blocked_terms",
     ModeratorManageChatMessages => "moderator:manage:chat_messages",
-    ModeratorReadChatSettings => "moderator:read:chat_settings",
     ModeratorManageChatSettings => "moderator:manage:chat_settings",
+    ModeratorManageGuestStar => "moderator:manage:guest_star",
+    ModeratorManageShieldMode => "moderator:manage:shield_mode",
+    ModeratorManageShoutouts => "moderator:manage:shoutouts",
+    ModeratorManageSuspiciousUsers => "moderator:manage:suspicious_users",
+    ModeratorManageUnbanRequests => "moderator:manage:unban_requests",
+    ModeratorManageWarnings => "moderator:manage:warnings",
+    ModeratorReadAutomodSettings => "moderator:read:automod_settings",
+    ModeratorReadBannedUsers => "moderator:read:banned_users",
+    ModeratorReadBlockedTerms => "moderator:read:blocked_terms",
+    ModeratorReadChatMessages => "moderator:read:chat_messages",
+    ModeratorReadChatSettings => "moderator:read:chat_settings",
     ModeratorReadChatters => "moderator:read:chatters",
     ModeratorReadFollowers => "moderator:read:followers",
     ModeratorReadGuestStar => "moderator:read:guest_star",
-    ModeratorManageGuestStar => "moderator:manage:guest_star",
     ModeratorReadModerators => "moderator:read:moderators",
     ModeratorReadShieldMode => "moderator:read:shield_mode",
-    ModeratorManageShieldMode => "moderator:manage:shield_mode",
     ModeratorReadShoutouts => "moderator:read:shoutouts",
-    ModeratorManageShoutouts => "moderator:manage:shoutouts",
     ModeratorReadSuspiciousUsers => "moderator:read:suspicious_users",
     ModeratorReadUnbanRequests => "moderator:read:unban_requests",
-    ModeratorManageUnbanRequests => "moderator:manage:unban_requests",
     ModeratorReadVips => "moderator:read:vips",
     ModeratorReadWarnings => "moderator:read:warnings",
-    ModeratorManageWarnings => "moderator:manage:warnings",
-    ModeratorManageSuspiciousUsers => "moderator:manage:suspicious_users",
     UserBot => "user:bot",
     UserEdit => "user:edit",
     UserEditBroadcast => "user:edit:broadcast",
-    UserReadBlockedUsers => "user:read:blocked_users",
     UserManageBlockedUsers => "user:manage:blocked_users",
+    UserManageChatColor => "user:manage:chat_color",
+    UserManageWhispers => "user:manage:whispers",
+    UserReadBlockedUsers => "user:read:blocked_users",
     UserReadBroadcast => "user:read:broadcast",
     UserReadChat => "user:read:chat",
-    UserManageChatColor => "user:manage:chat_color",
     UserReadEmail => "user:read:email",
     UserReadEmotes => "user:read:emotes",
     UserReadFollows => "user:read:follows",
     UserReadModeratedChannels => "user:read:moderated_channels",
     UserReadSubscriptions => "user:read:subscriptions",
     UserReadWhispers => "user:read:whispers",
-    UserManageWhispers => "user:manage:whispers",
     UserWriteChat => "user:write:chat",
+
+    // IRC Chat Scopes
     ChatEdit => "chat:edit",
     ChatRead => "chat:read",
+
+    #[deprecated]
     WhispersRead => "whispers:read",
 );
 
